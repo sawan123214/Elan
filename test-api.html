@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - IvyPraise Sneakers</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        button {
+            background: #4723D9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #3a1bb8;
+        }
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .success {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        .error {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .status.online {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.offline {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 IvyPraise Sneakers API Test</h1>
+        
+        <div id="serverStatus" class="status offline">
+            🔴 Server Status: Checking...
+        </div>
+
+        <!-- Health Check -->
+        <div class="test-section">
+            <h3>🏥 Health Check</h3>
+            <button onclick="testHealth()">Test Server Health</button>
+            <div id="healthResult" class="result"></div>
+        </div>
+
+        <!-- Products -->
+        <div class="test-section">
+            <h3>👟 Products</h3>
+            <button onclick="getProducts()">Get All Products</button>
+            <button onclick="getFeaturedProducts()">Get Featured Products</button>
+            <button onclick="getProductById()">Get Product by ID</button>
+            <div class="form-group">
+                <label for="productId">Product ID:</label>
+                <input type="number" id="productId" value="1" min="1">
+            </div>
+            <div id="productsResult" class="result"></div>
+        </div>
+
+        <!-- Authentication -->
+        <div class="test-section">
+            <h3>🔐 Authentication</h3>
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" value="admin">
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" value="password">
+            </div>
+            <button onclick="login()">Login</button>
+            <button onclick="register()">Register</button>
+            <button onclick="logout()">Logout</button>
+            <div id="authResult" class="result"></div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="test-section">
+            <h3>📧 Newsletter</h3>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" value="test@example.com">
+            </div>
+            <button onclick="subscribeNewsletter()">Subscribe</button>
+            <button onclick="getSubscribers()">Get Subscribers</button>
+            <div id="newsletterResult" class="result"></div>
+        </div>
+
+        <!-- Cart (requires login) -->
+        <div class="test-section">
+            <h3>🛒 Shopping Cart</h3>
+            <button onclick="getCart()">Get Cart</button>
+            <button onclick="addToCart()">Add to Cart</button>
+            <button onclick="clearCart()">Clear Cart</button>
+            <div class="form-group">
+                <label for="cartProductId">Product ID:</label>
+                <input type="number" id="cartProductId" value="1" min="1">
+            </div>
+            <div class="form-group">
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" value="1" min="1">
+            </div>
+            <div id="cartResult" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:3000/api';
+        let authToken = localStorage.getItem('authToken');
+
+        // Check server status on load
+        window.onload = function() {
+            testHealth();
+        };
+
+        // Utility function for API calls
+        async function apiCall(endpoint, options = {}) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...options.headers
+                },
+                ...options
+            };
+
+            if (authToken) {
+                config.headers.Authorization = `Bearer ${authToken}`;
+            }
+
+            try {
+                const response = await fetch(url, config);
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'API request failed');
+                }
+                
+                return { success: true, data };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Update server status
+        function updateServerStatus(isOnline) {
+            const statusDiv = document.getElementById('serverStatus');
+            if (isOnline) {
+                statusDiv.className = 'status online';
+                statusDiv.innerHTML = '🟢 Server Status: Online';
+            } else {
+                statusDiv.className = 'status offline';
+                statusDiv.innerHTML = '🔴 Server Status: Offline';
+            }
+        }
+
+        // Health check
+        async function testHealth() {
+            const result = await apiCall('/health');
+            const resultDiv = document.getElementById('healthResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+                updateServerStatus(true);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+                updateServerStatus(false);
+            }
+        }
+
+        // Products
+        async function getProducts() {
+            const result = await apiCall('/products');
+            const resultDiv = document.getElementById('productsResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        async function getFeaturedProducts() {
+            const result = await apiCall('/products/featured/sale');
+            const resultDiv = document.getElementById('productsResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        async function getProductById() {
+            const productId = document.getElementById('productId').value;
+            const result = await apiCall(`/products/${productId}`);
+            const resultDiv = document.getElementById('productsResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        // Authentication
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            const result = await apiCall('/auth/login', {
+                method: 'POST',
+                body: JSON.stringify({ username, password })
+            });
+            
+            const resultDiv = document.getElementById('authResult');
+            
+            if (result.success) {
+                authToken = result.data.token;
+                localStorage.setItem('authToken', authToken);
+                resultDiv.className = 'result success';
+                resultDiv.textContent = `Login successful!\nToken: ${authToken.substring(0, 50)}...`;
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        async function register() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const email = 'test@example.com';
+            
+            const result = await apiCall('/auth/register', {
+                method: 'POST',
+                body: JSON.stringify({ username, email, password })
+            });
+            
+            const resultDiv = document.getElementById('authResult');
+            
+            if (result.success) {
+                authToken = result.data.token;
+                localStorage.setItem('authToken', authToken);
+                resultDiv.className = 'result success';
+                resultDiv.textContent = `Registration successful!\nToken: ${authToken.substring(0, 50)}...`;
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        function logout() {
+            authToken = null;
+            localStorage.removeItem('authToken');
+            const resultDiv = document.getElementById('authResult');
+            resultDiv.className = 'result success';
+            resultDiv.textContent = 'Logged out successfully';
+        }
+
+        // Newsletter
+        async function subscribeNewsletter() {
+            const email = document.getElementById('email').value;
+            
+            const result = await apiCall('/newsletter/subscribe', {
+                method: 'POST',
+                body: JSON.stringify({ email })
+            });
+            
+            const resultDiv = document.getElementById('newsletterResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        async function getSubscribers() {
+            const result = await apiCall('/newsletter/subscribers');
+            const resultDiv = document.getElementById('newsletterResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        // Cart
+        async function getCart() {
+            const result = await apiCall('/cart');
+            const resultDiv = document.getElementById('cartResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        async function addToCart() {
+            const productId = document.getElementById('cartProductId').value;
+            const quantity = document.getElementById('quantity').value;
+            
+            const result = await apiCall('/cart/add', {
+                method: 'POST',
+                body: JSON.stringify({ productId: parseInt(productId), quantity: parseInt(quantity) })
+            });
+            
+            const resultDiv = document.getElementById('cartResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+
+        async function clearCart() {
+            const result = await apiCall('/cart/clear', {
+                method: 'DELETE'
+            });
+            
+            const resultDiv = document.getElementById('cartResult');
+            
+            if (result.success) {
+                resultDiv.className = 'result success';
+                resultDiv.textContent = JSON.stringify(result.data, null, 2);
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.textContent = `Error: ${result.error}`;
+            }
+        }
+    </script>
+</body>
+</html>

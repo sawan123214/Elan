@@ -1,0 +1,376 @@
+<!--DOCTYPE html-->
+<html lang="en">
+
+<head>
+	<meta charset="UTF-16" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+	<!-- ===== CSS ===== -->
+	<link rel="stylesheet" type="text/css" href="./style.css" />
+
+	<!-- ===== BOX ICONS ===== -->
+	<link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet" />
+
+	<title>Élan Sneakers - Classic Collection</title>
+</head>
+
+<body>
+	<!--===== HEADER =====-->
+	<header class="header-1" id="header">
+		<nav class="nav bd-grid">
+			<div class="nav__toggle" id="nav-toggle">
+				<i class="bx bxs-grid"></i>
+			</div>
+
+			<a href="#" class="nav__logo">Élan</a>
+
+			<div class="nav__menu" id="nav-menu">
+				<ul class="nav__list">
+					<li class="nav__item"><a href="#home" class="nav__link active">Home</a></li>
+					<li class="nav__item"><a href="#featured" class="nav__link">Featured</a></li>
+					<li class="nav__item"><a href="#women" class="nav__link">Women</a></li>
+					<li class="nav__item"><a href="#new" class="nav__link">New</a></li>
+					<li class="nav__item"><a href="#collection" class="nav__link">Collection</a></li>
+				</ul>
+			</div>
+
+			<div class="nav__actions">
+				<div class="nav__user" id="nav-user" style="display: none;">
+					<span class="user-name" id="user-name"></span>
+					<button class="logout-btn" onclick="logout()">Logout</button>
+				</div>
+				<div class="nav__auth" id="nav-auth">
+					<a href="login.html" class="nav__login">Login</a>
+				</div>
+				<div class="nav__shop">
+					<i class='bx bx-shopping-bag'></i>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+	<main class="l-main">
+		<!--===== HOME =====-->
+		<section class="home" id="home">
+			<div class="home__container bd-grid">
+				<div class="home__sneaker">
+					<div class="home__shape"></div>
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/imghome.png?raw=true" alt="" class="home__img">
+				</div>
+
+				<div class="home__data">
+					<span class="home__new">New Arrival</span>
+					<h1 class="home__title">YEEZY BOOST <br> SPLY - 350</h1>
+					<p class="home__description">Discover our curated collection of premium sneakers, crafted with timeless elegance and contemporary style.</p>
+					<a href="#featured" class="button">Explore Collection</a>
+				</div>
+			</div>
+		</section>
+
+		<!--===== FEATURED =====-->
+		<section class="featured section" id="featured">
+			<h2 class="section-title">FEATURED COLLECTION</h2>
+			<div class="featured__container bd-grid">
+				<article class="sneaker">
+					<div class="sneaker__sale">Sale</div>
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/featured1.png?raw=true" alt="" class="sneaker__img">
+					<span class="sneaker__name">Nike Jordan Retro</span>
+					<span class="sneaker__preci">$149.99</span>
+					<a href="" class="button-light">Add to Cart <i class='bx bx-right-arrow-alt button-icon'></i></a>
+				</article>
+
+				<article class="sneaker">
+					<div class="sneaker__sale">Sale</div>
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/featured2.png?raw=true" alt="" class="sneaker__img">
+					<span class="sneaker__name">Nike Free RN</span>
+					<span class="sneaker__preci">$149.99</span>
+					<a href="" class="button-light">Add to Cart <i class='bx bx-right-arrow-alt button-icon'></i></a>
+				</article>
+
+				<article class="sneaker">
+					<div class="sneaker__sale">Sale</div>
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/featured3.png?raw=true" alt="" class="sneaker__img">
+					<span class="sneaker__name">Nike Air Max</span>
+					<span class="sneaker__preci">$149.99</span>
+					<a href="" class="button-light">Add to Cart <i class='bx bx-right-arrow-alt button-icon'></i></a>
+				</article>
+			</div>
+		</section>
+
+		<!--===== COLLECTION =====-->
+		<section class="collection section" id="collection">
+			<h2 class="section-title">BRAND COLLECTIONS</h2>
+			<div class="collection__container bd-grid">
+				<div class="collection__card">
+					<div class="collection__data">
+						<h3 class="collection__name">Nike Heritage</h3>
+						<p class="collection__description">Timeless classics reimagined for the modern era</p>
+						<a href="#" class="button-light">Explore Collection <i class='bx bx-right-arrow-alt button-icon'></i></a>
+					</div>
+
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/collection1.png?raw=true" alt="" class="collection__img">
+				</div>
+
+				<div class="collection__card">
+					<div class="collection__data">
+						<h3 class="collection__name">Adidas Originals</h3>
+						<p class="collection__description">Iconic designs with contemporary comfort</p>
+						<a href="#" class="button-light">Explore Collection <i class='bx bx-right-arrow-alt button-icon'></i></a>
+					</div>
+
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/collection2.png?raw=true" alt="" class="collection__img">
+				</div>
+			</div>
+		</section>
+
+		<!--===== WOMEN SNEAKERS =====-->
+		<section class="women section" id="women">
+			<h2 class="section-title">WOMEN'S COLLECTION</h2>
+
+			<div class="women__container bd-grid">
+				<article class="sneaker">
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/women1.png?raw=true" alt="" class="sneaker__img">
+					<span class="sneaker__name">Nike Free TR</span>
+					<span class="sneaker__preci">$129.99</span>
+					<a href="" class="button-light">Add to Cart <i class='bx bx-right-arrow-alt button-icon'></i></a>
+				</article>
+
+				<article class="sneaker">
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/women2.png?raw=true" alt="" class="sneaker__img">
+					<span class="sneaker__name">Nike Air Jordan</span>
+					<span class="sneaker__preci">$129.99</span>
+					<a href="" class="button-light">Add to Cart <i class='bx bx-right-arrow-alt button-icon'></i></a>
+				</article>
+
+				<article class="sneaker">
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/women3.png?raw=true" alt="" class="sneaker__img">
+					<span class="sneaker__name">Nike GS Pink</span>
+					<span class="sneaker__preci">$129.99</span>
+					<a href="" class="button-light">Add to Cart <i class='bx bx-right-arrow-alt button-icon'></i></a>
+				</article>
+
+				<article class="sneaker">
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/women3.png?raw=true" alt="" class="sneaker__img">
+					<span class="sneaker__name">Nike Get 5</span>
+					<span class="sneaker__preci">$129.99</span>
+					<a href="" class="button-light">Add to Cart <i class='bx bx-right-arrow-alt button-icon'></i></a>
+				</article>
+			</div>
+		</section>
+
+		<!--===== OFFER =====-->
+		<section class="offer section">
+			<div class="offer__container bd-grid">
+				<div class="offer__data">
+					<h3 class="offer__title">50% OFF</h3>
+					<p class="offer__description">On Adidas Superstar Sneakers - Limited Time Only</p>
+					<a href="#" class="button">Shop Now</a>
+				</div>
+
+				<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/offert.png?raw=true" alt="" class="offer__img">
+			</div>
+		</section>
+
+		<!--===== NEW COLLECTION =====-->
+		<section class="new section" id="new">
+			<h2 class="section-title">NEW ARRIVALS</h2>
+
+			<div class="new__container bd-grid">
+				<div class="new__mens">
+					<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/new1.png?raw=true" alt="" class="new__mens-img">
+					<h3 class="new__title">Men's Collection</h3>
+					<span class="new__preci">From $79.99</span>
+					<a href="#" class="button-light">View Collection <i class='bx bx-right-arrow-alt button-icon'></i></a>
+				</div>
+
+				<div class="new__sneaker">
+					<div class="new__sneaker-card">
+						<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/new2.png?raw=true" alt="" class="new__sneaker-img">
+						<div class="new__sneaker-overlay">
+							<a href="#" class="button">Add to Cart</a>
+						</div>
+					</div>
+
+					<div class="new__sneaker-card">
+						<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/new3.png?raw=true" alt="" class="new__sneaker-img">
+						<div class="new__sneaker-overlay">
+							<a href="#" class="button">Add to Cart</a>
+						</div>
+					</div>
+
+					<div class="new__sneaker-card">
+						<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/new4.png?raw=true" alt="" class="new__sneaker-img">
+						<div class="new__sneaker-overlay">
+							<a href="#" class="button">Add to Cart</a>
+						</div>
+					</div>
+
+					<div class="new__sneaker-card">
+						<img src="https://github.com/bedimcode/responsive-ecommerce-website-sneakers/blob/master/assets/img/new5.png?raw=true" alt="" class="new__sneaker-img">
+						<div class="new__sneaker-overlay">
+							<a href="#" class="button">Add to Cart</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!--===== NEWSLETTER =====-->
+		<section class="newsletter section">
+			<div class="newsletter__container bd-grid">
+				<div>
+					<h3 class="newsletter__title">Subscribe to Our Newsletter</h3>
+					<p class="newsletter__description">Get exclusive access to new releases and special offers</p>
+				</div>
+
+				<form action="" class="newsletter__subscribe">
+					<input type="text" placeholder="Enter your email" class="newsletter__input">
+					<a href="#" class="button">Subscribe</a>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<!--===== FOOTER =====-->
+	<footer class="footer section">
+		<div class="footer__container bd-grid">
+			<div class="footer__box">
+				<h3 class="footer__title">Élan</h3>
+				<p class="footer__description">Curating the finest collection of premium sneakers since 2021. Where classic meets contemporary.</p>
+			</div>
+
+			<div class="footer__box">
+				<h3 class="footer__title">EXPLORE</h3>
+				<ul>
+					<li><a href="#home" class="footer__link">Home</a></li>
+					<li><a href="#featured" class="footer__link">Featured</a></li>
+					<li><a href="#women" class="footer__link">Women</a></li>
+					<li><a href="#new" class="footer__link">New Arrivals</a></li>
+				</ul>
+			</div>
+
+			<div class="footer__box">
+				<h3 class="footer__title">SUPPORT</h3>
+				<ul>
+					<li><a href="#" class="footer__link">Product Help</a></li>
+					<li><a href="#" class="footer__link">Customer Care</a></li>
+					<li><a href="#" class="footer__link">Size Guide</a></li>
+					<li><a href="#" class="footer__link">Returns</a></li>
+				</ul>
+			</div>
+
+			<div class="footer__box">
+				<h3 class="footer__title">FOLLOW US</h3>
+				<div class="footer__social">
+					<a href="#" class="footer__social"><i class='bx bxl-facebook'></i></a>
+					<a href="#" class="footer__social"><i class='bx bxl-instagram'></i></a>
+					<a href="#" class="footer__social"><i class='bx bxl-twitter'></i></a>
+					<a href="#" class="footer__social"><i class='bx bxl-youtube'></i></a>
+				</div>
+			</div>
+		</div>
+
+		<p class="footer__copy">© 2024 Élan. All rights reserved. Crafted with elegance.</p>
+	</footer>
+
+	<!--===== MAIN JS =====-->
+	<script type="script" src="assets/js/main.js"></script>
+	
+	<!--===== AUTHENTICATION JS =====-->
+	<script>
+		// Check authentication status on page load
+		document.addEventListener('DOMContentLoaded', function() {
+			checkAuthStatus();
+		});
+
+		// Check if user is logged in
+		function checkAuthStatus() {
+			const authToken = localStorage.getItem('authToken');
+			const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+			
+			const navUser = document.getElementById('nav-user');
+			const navAuth = document.getElementById('nav-auth');
+			const userName = document.getElementById('user-name');
+			
+			if (authToken && currentUser) {
+				// User is logged in
+				navUser.style.display = 'flex';
+				navAuth.style.display = 'none';
+				userName.textContent = `Welcome, ${currentUser.username}`;
+			} else {
+				// User is not logged in
+				navUser.style.display = 'none';
+				navAuth.style.display = 'flex';
+			}
+		}
+
+		// Logout function
+		function logout() {
+			localStorage.removeItem('authToken');
+			localStorage.removeItem('currentUser');
+			checkAuthStatus();
+			
+			// Show logout message
+			showMessage('Logged out successfully', 'success');
+		}
+
+		// Show message function
+		function showMessage(message, type) {
+			// Create message element
+			const messageDiv = document.createElement('div');
+			messageDiv.className = `message ${type}`;
+			messageDiv.textContent = message;
+			messageDiv.style.cssText = `
+				position: fixed;
+				top: 100px;
+				right: 20px;
+				padding: 1rem 1.5rem;
+				border-radius: var(--border-radius);
+				color: white;
+				font-weight: 600;
+				z-index: 1000;
+				animation: slideIn 0.3s ease-out;
+				${type === 'success' ? 'background-color: #27ae60;' : 'background-color: #e74c3c;'}
+			`;
+			
+			document.body.appendChild(messageDiv);
+			
+			// Remove message after 3 seconds
+			setTimeout(() => {
+				messageDiv.style.animation = 'slideOut 0.3s ease-out';
+				setTimeout(() => {
+					document.body.removeChild(messageDiv);
+				}, 300);
+			}, 3000);
+		}
+
+		// Add CSS animations for messages
+		const style = document.createElement('style');
+		style.textContent = `
+			@keyframes slideIn {
+				from {
+					transform: translateX(100%);
+					opacity: 0;
+				}
+				to {
+					transform: translateX(0);
+					opacity: 1;
+				}
+			}
+			
+			@keyframes slideOut {
+				from {
+					transform: translateX(0);
+					opacity: 1;
+				}
+				to {
+					transform: translateX(100%);
+					opacity: 0;
+				}
+			}
+		`;
+		document.head.appendChild(style);
+	</script>
+</body>
+
+</html>
